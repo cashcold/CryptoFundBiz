@@ -1,0 +1,6 @@
+{
+  "name": "Crypto Business Loan Portal",
+  "description": "A crypto loan platform for small businesses, entrepreneurs, and startups supporting USDT, BTC, and ETH with transparent qualification fee and approval workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
