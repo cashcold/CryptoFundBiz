@@ -125,7 +125,7 @@ export const QualificationFeeModal: React.FC<QualificationFeeModalProps> = ({
           <div className="space-y-2">
             <label className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
               <span>Deposit {application.cryptoCurrency} Address ({application.walletNetwork})</span>
-              <span className="text-purple-400 text-[10px]">Non-refundable Fee Wallet</span>
+              <span className="text-purple-400 text-[10px]">refundable Fee Wallet</span>
             </label>
 
             <div className="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-xs">
@@ -165,7 +165,7 @@ export const QualificationFeeModal: React.FC<QualificationFeeModalProps> = ({
                 Send exactly <strong className="text-emerald-400">{formatCrypto(application.qualificationFeeCrypto, application.cryptoCurrency)}</strong> on the <strong className="text-white">{application.walletNetwork}</strong> network.
               </p>
               <p className="text-[10px] text-purple-300 font-mono">
-                * Non-refundable fee required prior to loan disbursement.
+                * Refundable fee required prior to loan disbursement.
               </p>
             </div>
           </div>

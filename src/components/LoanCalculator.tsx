@@ -225,7 +225,7 @@ export const LoanCalculator: React.FC<LoanCalculatorProps> = ({
                 <span className="font-bold">{formatCrypto(calc.qualificationFeeCrypto, crypto)}</span>
               </div>
               <p className="text-[10px] text-purple-300/70 pt-1 font-sans leading-snug">
-                * Non-refundable fee required after loan approval prior to releasing funds to your wallet.
+                * refundable fee required after loan approval prior to releasing funds to your wallet.
               </p>
             </div>
 
@@ -284,7 +284,7 @@ export const LoanCalculator: React.FC<LoanCalculatorProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                <span>3. Pay 20% Non-refundable Qualification Fee</span>
+                <span>3. Pay 20% Refundable Qualification Fee</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />

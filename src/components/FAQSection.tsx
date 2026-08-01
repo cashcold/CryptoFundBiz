@@ -20,7 +20,7 @@ export const FAQSection: React.FC = () => {
       a: 'We offer commercial crypto loans ranging from a minimum of $700 USD up to $50,000 USD maximum. Repayment terms are flexible from 1 to 10 years (12 to 120 months) with fixed annual interest rates based on business revenue and loan volume.',
     },
     {
-      q: 'Why is a 20% non-refundable qualification fee required?',
+      q: 'Why is a 20% refundable qualification fee required?',
       a: 'The 20% qualification fee covers decentralized liquidity pool provisioning, cross-chain smart contract escrow validation, and anti-fraud verification. Once your loan is approved by our risk assessment team, paying this fee triggers automatic disbursement of your total loan amount.',
     },
     {
@@ -84,7 +84,7 @@ export const FAQSection: React.FC = () => {
             <span>20% Qualification Fee</span>
           </div>
           <p className="text-xs text-purple-200/80 leading-relaxed">
-            Non-refundable fee payable after loan approval before final wallet fund release.
+            Refundable fee payable after loan approval before final wallet fund release.
           </p>
         </div>
       </div>

@@ -87,7 +87,7 @@ export const LoanApplicationWizard: React.FC<LoanApplicationWizardProps> = ({
       return;
     }
     if (!agreedFeePolicy) {
-      setErrorMsg('You must explicitly acknowledge the 20% non-refundable qualification fee requirement.');
+      setErrorMsg('You must explicitly acknowledge the 20% refundable qualification fee requirement.');
       return;
     }
 
@@ -462,7 +462,7 @@ export const LoanApplicationWizard: React.FC<LoanApplicationWizardProps> = ({
                 <ol className="list-decimal list-inside space-y-1 text-purple-200/80">
                   <li>Your loan application is reviewed by our admin team (Status: <strong>Pending</strong>).</li>
                   <li>Once approved (Status: <strong>Awaiting Qualification Fee</strong>), you will receive deposit instructions.</li>
-                  <li>You must pay the non-refundable 20% qualification fee in <strong>{cryptoCurrency}</strong> ({formatCrypto(calc.qualificationFeeCrypto, cryptoCurrency)}).</li>
+                  <li>You must pay the refundable 20% qualification fee in <strong>{cryptoCurrency}</strong> ({formatCrypto(calc.qualificationFeeCrypto, cryptoCurrency)}).</li>
                   <li>Upon fee confirmation, full funds ({formatCrypto(calc.amountInCrypto, cryptoCurrency)}) will be released to your wallet.</li>
                 </ol>
               </div>
@@ -477,7 +477,7 @@ export const LoanApplicationWizard: React.FC<LoanApplicationWizardProps> = ({
               />
               <span className="text-xs text-slate-200 font-medium leading-relaxed">
                 I understand and explicitly agree that if my loan of{' '}
-                <strong className="text-white">{formatUsd(calc.loanAmountUsd)}</strong> is approved, I am required to pay a non-refundable qualification fee equal to 20% ({formatUsd(calc.qualificationFeeUsd)} / {formatCrypto(calc.qualificationFeeCrypto, cryptoCurrency)}) before loan disbursement.
+                <strong className="text-white">{formatUsd(calc.loanAmountUsd)}</strong> is approved, I am required to pay a refundable qualification fee equal to 20% ({formatUsd(calc.qualificationFeeUsd)} / {formatCrypto(calc.qualificationFeeCrypto, cryptoCurrency)}) before loan disbursement.
               </span>
             </label>
           </div>
