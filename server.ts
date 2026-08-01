@@ -1,6 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import path from 'path';
+import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
 import mongoose, { Schema, Document } from 'mongoose';
 import dotenv from 'dotenv';
@@ -93,6 +94,8 @@ let currentRates = {
 async function startServer() {
   const app = express();
 
+
+
   // Connect to MongoDB Atlas
   try {
     await mongoose.connect(MONGODB_URI);
@@ -104,6 +107,96 @@ async function startServer() {
 
   app.use(cors());
   app.use(express.json());
+
+  // ===============================
+// SOCIAL MEDIA PREVIEW ROUTE
+// ===============================
+
+app.get('/', (req: Request, res: Response) => {
+
+  const filePath = path.resolve(
+  process.cwd(),
+  'dist/index.html'
+  );
+
+
+  fs.readFile(filePath, 'utf8', (err, data) => {
+
+    if (err) {
+      console.error(
+        "Error reading index.html:",
+        err
+      );
+
+      return res
+        .status(500)
+        .send("Server Error");
+    }
+
+
+    // Disable cache for social crawlers
+    res.setHeader(
+      'Cache-Control',
+      'no-store, no-cache, must-revalidate, proxy-revalidate'
+    );
+
+    res.setHeader(
+      'Pragma',
+      'no-cache'
+    );
+
+    res.setHeader(
+      'Expires',
+      '0'
+    );
+
+
+    const OG_TITLE =
+      "CryptoFundBiz - Institutional Business Crypto Loans";
+
+
+    const OG_DESCRIPTION =
+      "Empowering small businesses, entrepreneurs, and startups with instant liquidity in USDT, BTC, or ETH. Flexible 1–10 year terms from $700 to $50,000 USD.";
+
+
+    const OG_IMAGE =
+      "https://firebasestorage.googleapis.com/v0/b/the-christ-d3d67.appspot.com/o/nextplatform%2FBlack%20Purple%20Creative%20Get%20Paid%20From%20Home%20Facebook%20Ad.jpg?alt=media&token=f3ccf62f-410d-47ad-84ea-b4c78afda1f9";
+
+
+    const OG_URL =
+      "https://cryptofundbiz.eu.org";
+
+
+
+    data = data.replace(
+      /\$OG_TITLE/g,
+      OG_TITLE
+    );
+
+
+    data = data.replace(
+      /\$OG_DESCRIPTION/g,
+      OG_DESCRIPTION
+    );
+
+
+    data = data.replace(
+      /\$OG_IMAGE/g,
+      OG_IMAGE
+    );
+
+
+    data = data.replace(
+      /\$OG_URL/g,
+      OG_URL
+    );
+
+
+    res.send(data);
+
+  });
+
+});
 
   // Admin middleware helper
   const requireAdmin = (req: Request, res: Response, next: NextFunction): void => {
@@ -323,19 +416,97 @@ async function startServer() {
   });
 
   // --- VITE MIDDLEWARE / STATIC SERVING ---
-  if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
+// --- STATIC FILES ---
+// ===============================
+// FRONTEND SERVING
+// ===============================
+
+if (process.env.NODE_ENV !== 'production') {
+
+  const vite = await createViteServer({
+    server: {
+      middlewareMode: true
+    },
+    appType: "spa"
+  });
+
+  app.use(vite.middlewares);
+
+} else {
+
+  const distPath = path.resolve(process.cwd(), "dist");
+
+
+  // serve assets first
+  app.use(
+    express.static(distPath)
+  );
+
+
+  // React SPA fallback + OG tags
+  app.get("*", (req: Request, res: Response) => {
+
+
+    const filePath = path.join(
+      distPath,
+      "index.html"
+    );
+
+
+    fs.readFile(
+      filePath,
+      "utf8",
+      (err, data)=>{
+
+
+      if(err){
+
+        console.error(err);
+
+        return res
+        .status(500)
+        .send("Server Error");
+
+      }
+
+
+      const OG_TITLE =
+      "CryptoFundBiz - Institutional Business Crypto Loans";
+
+
+      const OG_DESCRIPTION =
+      "Empowering small businesses, entrepreneurs, and startups with instant liquidity in USDT, BTC, or ETH. Flexible 1–10 year terms from $700 to $50,000 USD.";
+
+
+      const OG_IMAGE =
+      "https://firebasestorage.googleapis.com/v0/b/the-christ-d3d67.appspot.com/o/nextplatform%2FBlack%20Purple%20Creative%20Get%20Paid%20From%20Home%20Facebook%20Ad.jpg?alt=media&token=f3ccf62f-410d-47ad-84ea-b4c78afda1f9";
+
+
+      const OG_URL =
+      "https://cryptofundbiz.eu.org";
+
+
+      data = data.replace(/\$OG_TITLE/g, OG_TITLE);
+      data = data.replace(/\$OG_DESCRIPTION/g, OG_DESCRIPTION);
+      data = data.replace(/\$OG_IMAGE/g, OG_IMAGE);
+      data = data.replace(/\$OG_URL/g, OG_URL);
+
+
+      res.setHeader(
+        "Cache-Control",
+        "no-store"
+      );
+
+
+      res.send(data);
+
+
     });
-    app.use(vite.middlewares);
-  } else {
-    const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (req: Request, res: Response) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
-  }
+
+
+  });
+
+}
 
   app.listen(Number(PORT), HOST, () => {
     console.log(`Server running on http://${HOST}:${PORT}`);
