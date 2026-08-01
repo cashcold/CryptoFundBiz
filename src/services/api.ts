@@ -1,8 +1,9 @@
 import axios from 'axios';
 import { CryptoRates, LoanApplication, LoanStatus } from '../types';
 
-// Use Heroku URL from Vercel environment variables, or fallback to local backend
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+// Trim any trailing slashes from the env variable
+const rawUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_BASE_URL = rawUrl.replace(/\/+$/, ''); 
 
 const client = axios.create({
   baseURL: `${API_BASE_URL}/api`,
@@ -18,18 +19,22 @@ export const api = {
     return res.data;
   },
 
-  // Get all submitted loan applications
-getLoans: async (): Promise<LoanApplication[]> => {
-  try {
-    const res = await client.get('/loans');
-    // If backend wraps array in res.data.loans or res.data.data
-    const data = res.data?.loans || res.data?.data || res.data; 
-    return Array.isArray(data) ? data : [];
-  } catch (error) {
-    console.error('Failed to fetch loans from backend:', error);
-    return []; // Return empty array so .filter() doesn't break React
-  }
-},
+// Get all submitted loan applications
+  getLoans: async (): Promise<LoanApplication[]> => {
+    try {
+      const res = await client.get('/loans');
+      
+      // Handle cases where data is wrapped (e.g., res.data.loans or res.data.data)
+      const data = Array.isArray(res.data) 
+        ? res.data 
+        : res.data?.loans || res.data?.data || [];
+        
+      return data;
+    } catch (error) {
+      console.error('Error fetching loans:', error);
+      return []; // Return empty array so React doesn't crash on .filter()
+    }
+  },
 
   // Get single loan application by ID
   getLoanById: async (id: string): Promise<LoanApplication> => {
