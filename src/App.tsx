@@ -57,14 +57,15 @@ export default function App() {
   };
 
   // Load applications from API
-  const fetchApplications = async () => {
-    try {
-      const data = await api.getLoans();
-      setApplications(data);
-    } catch (e) {
-      console.error('Error loading loan applications:', e);
-    }
-  };
+const fetchApplications = async () => {
+  try {
+    const data = await api.getLoans();
+    setApplications(Array.isArray(data) ? data : []);
+  } catch (e) {
+    console.error('Error loading loan applications:', e);
+    setApplications([]); // Fallback to empty array on failure
+  }
+};
 
   useEffect(() => {
     fetchRates();

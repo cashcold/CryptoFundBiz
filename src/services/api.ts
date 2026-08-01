@@ -19,10 +19,17 @@ export const api = {
   },
 
   // Get all submitted loan applications
-  getLoans: async (): Promise<LoanApplication[]> => {
-    const res = await client.get<LoanApplication[]>('/loans');
-    return res.data;
-  },
+getLoans: async (): Promise<LoanApplication[]> => {
+  try {
+    const res = await client.get('/loans');
+    // If backend wraps array in res.data.loans or res.data.data
+    const data = res.data?.loans || res.data?.data || res.data; 
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error('Failed to fetch loans from backend:', error);
+    return []; // Return empty array so .filter() doesn't break React
+  }
+},
 
   // Get single loan application by ID
   getLoanById: async (id: string): Promise<LoanApplication> => {
