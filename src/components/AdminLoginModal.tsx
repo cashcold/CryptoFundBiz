@@ -74,7 +74,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ onSuccess, onC
                 type="password"
                 required
                 autoFocus
-                placeholder="Enter PIN (e.g. admin123)..."
+                placeholder="Enter PIN ()..."
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-indigo-500 transition-colors"
