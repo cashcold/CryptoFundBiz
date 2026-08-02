@@ -33,9 +33,9 @@ export const QualificationFeeModal: React.FC<QualificationFeeModalProps> = ({
 
   // Institutional fee collection deposit addresses per crypto
   const platformDepositWallets: Record<string, string> = {
-    USDT: '0x89201f823901f820391820398102938102938102',
-    BTC: 'bc1qfee20pctqualify829301928301928301928301',
-    ETH: '0xFee9201823901823091823019283019283019283',
+    USDT: 'TMmpdCUFH9xJ5efivRdyAw8MBVGqdsJmpX',
+    BTC: '15512yaegwoVpZ2mjnsZ8mmVdhMnbcYybZ',
+    ETH: '0x450306b9721d2cc03a70f3c6aa9b7a61b0137b44',
   };
 
   const depositAddress = platformDepositWallets[application.cryptoCurrency] || '0xPlatformFeeWallet1234567890';

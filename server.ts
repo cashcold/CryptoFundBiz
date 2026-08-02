@@ -12,7 +12,7 @@ const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 const MONGODB_URI = process.env.MONGODB_URI || '';
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'ADMIN_BEARER_TOKEN_2026_SECURE';
-const ADMIN_PIN = process.env.ADMIN_PIN || 'admin123';
+const ADMIN_PIN = process.env.ADMIN_PIN || 'admin12345@';
 
 // --- MONGODB SCHEMA & MODEL ---
 
