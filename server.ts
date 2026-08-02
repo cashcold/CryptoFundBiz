@@ -152,7 +152,7 @@ app.get('/', (req: Request, res: Response) => {
 
 
     const OG_TITLE =
-      "CryptoFundBiz - Institutional Business Crypto Loans ";
+      "CryptoFundBiz - Institutional Business Crypto Loans";
 
 
     const OG_DESCRIPTION =
