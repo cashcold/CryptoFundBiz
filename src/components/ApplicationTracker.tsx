@@ -159,7 +159,7 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
             <FileText className="w-6 h-6 text-emerald-400" />
-            My Business Loan Applications
+            Business Loan Applications
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
             Track approval status, submit 20% qualification fee proof, and view disbursement receipts.

@@ -12,7 +12,8 @@
     "heroku-postbuild": "npm run build",
     "start": "node dist/server.cjs",
     "clean": "rimraf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "letgo": "NODE_ENV=production npm start"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

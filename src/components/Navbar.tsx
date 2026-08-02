@@ -126,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <FileText className="w-4 h-4" />
-            <span>My Applications</span>
+            <span>Applications</span>
             {awaitingFeeCount > 0 && (
               <span className="absolute -top-1 -right-1 bg-purple-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full animate-bounce">
                 {awaitingFeeCount}

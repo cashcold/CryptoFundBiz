@@ -1,0 +1,224 @@
+Pending
+Approved
+Ready for Disbursement
+Disbursed
+
+Pasted code.ts
+TypeScript
+my server.ts
+"
+
+You're very close. What you've shown is only retrieving the loan, not updating it.
+
+The JSON you received:
+
+{
+  "status": "Pending"
+}
+
+means the loan is still in the Pending state.
+
+To change it to Disbursed
+
+You must send a PUT request, not open the URL in the browser.
+
+URL
+
+http://localhost:3000/api/admin/loans/LOAN-2026-6316/status
+
+Method
+
+PUT
+
+Headers
+
+Authorization: Bearer ADMIN_BEARER_TOKEN_2026_SECURE
+Content-Type: application/json
+
+Body
+
+{
+  "status": "Disbursed",
+  "notes": "Loan approved and funds sent.",
+  "disbursementTxHash": "0x123456789abcdef"
+}
+If you're just typing the URL into Chrome
+
+That won't work because Chrome sends a GET request.
+
+You need something that can send a PUT request.
+
+I need to know one thing:
+
+How are you opening this URL?
+
+A. Chrome/Edge address bar
+B. VS Code REST Client extension
+C. Postman
+D. Hoppscotch
+E. Something else
+
+Tell me A, B, C, D, or E, and I'll give you the exact steps for that tool.
+
+still after put http://localhost:3000/api/admin/loans/LOAN-2026-6316/status
+i got this
+"
+
+The screenshot shows exactly what's wrong.
+
+You're making a PUT request, but you're not sending a JSON body. The response is just returning the current loan because the body is empty, so nothing changes.
+
+Also, I noticed your Bearer token looks like:
+
+IN_BEARER_TOKEN_2026_SECURE
+
+but your server code says the default token is:
+
+ADMIN_BEARER_TOKEN_2026_SECURE
+
+So first make sure the token matches exactly (unless you've overridden it in your .env).
+
+Fix #1: Add the JSON body
+
+In Postman:
+
+Click Body.
+Select raw.
+Choose JSON from the dropdown.
+Paste this:
+{
+  "status": "Disbursed",
+  "notes": "Loan approved by admin.",
+  "disbursementTxHash": "0x123456789abcdef"
+}
+
+Then click Send.
+
+Fix #2: Verify the Authorization token
+
+It should be:
+
+Authorization: Bearer ADMIN_BEARER_TOKEN_2026_SECURE
+
+unless you've set a different ADMIN_TOKEN in your .env.
+
+I need one more screenshot
+
+Please click the Body tab (next to Headers) in Postman and take a screenshot showing what's inside it before you press Send.
+
+Or copy and paste:
+
+The Headers tab.
+The Body tab.
+
+That will let me pinpoint the problem in a minute.
+
+have a look at the code, what are the key worlds to turn on the preocess . Pending Review
+2. 20% Fee Payment
+3. Disbursement Ready
+4. Disbursed
+, i mean when someone request for loan it use "Pending", after payment of 20% Fee Payment is use "Approved" to turn color and move next, what is the the world use to move to Disbursement Ready and  i know it use "Disbursed" for Disbursed
+
+I checked your server.ts, and I found the exact status values your backend is using.
+
+Current workflow in your code
+UI Step	Backend Status Value
+1. Pending Review	"Pending"
+2. 20% Fee Payment	"Approved" (this appears to be used by your frontend, not by the backend route)
+3. Disbursement Ready	"Ready for Disbursement"
+4. Disbursed	"Disbursed"
+What your backend actually changes
+New application
+
+When a user submits a loan:
+
+status: 'Pending'
+
+So the first step is:
+
+Pending
+After the qualification fee is submitted
+
+Your route:
+
+POST /api/loans/:id/fee
+
+changes the status to:
+
+loan.status = 'Ready for Disbursement';
+
+It does not set "Approved".
+
+When the admin disburses the loan
+
+Your admin route:
+
+PUT /api/admin/loans/:id/status
+
+expects:
+
+{
+  "status": "Disbursed"
+}
+
+and then it sets:
+
+loan.disbursedAt = new Date().toISOString();
+
+Why your UI shows "Approved"
+
+Your frontend is almost certainly checking for:
+
+status === "Approved"
+
+to turn on the second step.
+
+But your backend never writes "Approved" anywhere. It jumps directly from:
+
+Pending
+↓
+Ready for Disbursement
+↓
+Disbursed
+If you want a 4-step process
+
+I recommend using these exact status values:
+
+Pending
+Approved
+Ready for Disbursement
+Disbursed
+
+Workflow:
+
+User applies
+      ↓
+Pending
+
+Admin reviews
+      ↓
+Approved
+
+Customer pays 20% fee
+      ↓
+Ready for Disbursement
+
+Admin sends crypto
+      ↓
+Disbursed
+
+At the moment, your backend is missing the transition to Approved. The fee payment route goes straight to "Ready for Disbursement".
+
+So if your UI expects "Approved" before showing the fee stage, you'll need to add an admin action that sets:
+
+{
+  "status": "Approved"
+}
+
+and only after the customer pays the fee should it move to:
+
+{
+  "status": "Ready for Disbursement"
+}
+
+That gives you the four-step workflow you're aiming for.

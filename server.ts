@@ -350,7 +350,7 @@ app.get('/', (req: Request, res: Response) => {
         return;
       }
 
-      const loan = await Loan.findOne({ id });
+      const loan = await Loan.findById(id);
       if (!loan) {
         res.status(404).json({ error: 'Loan application not found.' });
         return;
