@@ -80,9 +80,6 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ onSuccess, onC
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-indigo-500 transition-colors"
               />
             </div>
-            <p className="text-[11px] text-slate-500 italic">
-              Default Admin Passcode: <strong className="text-slate-400 font-mono">admin123</strong>
-            </p>
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-2">

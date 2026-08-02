@@ -301,53 +301,60 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
                   </div>
                 )}
 
-                {/* Status Specific Callouts & Action Buttons */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-800/80">
-                  {/* Left Notes/Context */}
-                  <div className="text-xs text-slate-300 flex-1">
-                    {app.status === 'Awaiting Qualification Fee' || app.status === 'Approved' ? (
-                      <div className="p-3 bg-purple-950/40 border border-purple-800/40 rounded-xl text-purple-200 flex items-start gap-2">
-                        <ShieldAlert className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-bold text-white">Action Required: Qualification Fee</p>
-                          <p className="text-[11px] text-purple-300/90">
-                            Your loan has been approved! To release your funds, please pay the refundable 20% qualification fee of{' '}
-                            <strong className="text-white">{formatUsd(app.qualificationFeeUsd)}</strong> ({formatCrypto(app.qualificationFeeCrypto, app.cryptoCurrency)}).
-                          </p>
-                        </div>
-                      </div>
-                    ) : app.status === 'Ready for Disbursement' ? (
-                      <div className="p-3 bg-teal-950/40 border border-teal-800/40 rounded-xl text-teal-200 flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-teal-400 shrink-0" />
-                        <span>Qualification fee verified! Admin queue releasing {formatUsd(app.amountUsd)} in {app.cryptoCurrency} to your wallet.</span>
-                      </div>
-                    ) : app.status === 'Disbursed' ? (
-                      <div className="p-3 bg-emerald-950/40 border border-emerald-800/40 rounded-xl text-emerald-200 space-y-1">
-                        <p className="font-bold flex items-center gap-1.5 text-emerald-300">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                          Loan Disbursed to {app.walletNetwork}
-                        </p>
-                        {app.disbursementTxHash && (
-                          <p className="font-mono text-[11px] text-slate-400 flex items-center gap-1 truncate">
-                            Tx Hash: <span className="text-emerald-400">{app.disbursementTxHash}</span>
-                          </p>
-                        )}
-                      </div>
-                    ) : app.status === 'Rejected' ? (
-                      <div className="p-3 bg-rose-950/40 border border-rose-800/40 rounded-xl text-rose-200 space-y-1">
-                        <p className="font-bold text-rose-300 flex items-center gap-1.5">
-                          <XCircle className="w-4 h-4 text-rose-400" /> Application Rejected
-                        </p>
-                        <p className="text-[11px] text-rose-200/90">
-                          Reason: {app.rejectionReason || 'Does not meet current credit risk requirements.'}
-                        </p>
-                      </div>
-                    ) : (
-                      <p className="text-slate-400 italic">
-                        Admin team reviewing business revenue and risk metrics.
-                      </p>
-                    )}
-                  </div>
+             {/* Status Specific Callouts & Action Buttons */}
+<div className="block md:flex md:items-center md:justify-between gap-4 pt-2 border-t border-slate-800/80 space-y-3 md:space-y-0">
+  {/* Left Notes/Context */}
+  <div className="text-xs text-slate-300 w-full md:flex-1">
+    {app.status === 'Awaiting Qualification Fee' || app.status === 'Approved' ? (
+      <div className="p-3 bg-purple-950/40 border border-purple-800/40 rounded-xl text-purple-200 flex items-start gap-2.5">
+        <ShieldAlert className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+        <div className="space-y-1">
+          <p className="font-bold text-white">Action Required: Qualification Fee</p>
+          <p className="text-[11px] text-purple-300/90 leading-relaxed">
+            Your loan has been approved! To release your funds, please pay the refundable 20% qualification fee of{' '}
+            <strong className="text-white">{formatUsd(app.qualificationFeeUsd)}</strong> ({formatCrypto(app.qualificationFeeCrypto, app.cryptoCurrency)}).
+          </p>
+        </div>
+      </div>
+    ) : app.status === 'Ready for Disbursement' ? (
+      <div className="p-3 bg-teal-950/40 border border-teal-800/40 rounded-xl text-teal-200 flex items-center gap-2">
+        <Clock className="w-4 h-4 text-teal-400 shrink-0" />
+        <span className="leading-normal">
+          Qualification fee verified! Admin queue releasing {formatUsd(app.amountUsd)} in {app.cryptoCurrency} to your wallet.
+        </span>
+      </div>
+    ) : app.status === 'Disbursed' ? (
+      <div className="p-3 bg-emerald-950/40 border border-emerald-800/40 rounded-xl text-emerald-200 space-y-1">
+        <p className="font-bold flex items-center gap-1.5 text-emerald-300">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          Loan Disbursed to {app.walletNetwork}
+        </p>
+        {app.disbursementTxHash && (
+          <p className="font-mono text-[11px] text-slate-400 flex items-center gap-1 break-all">
+            Tx Hash: <span className="text-emerald-400">{app.disbursementTxHash}</span>
+          </p>
+        )}
+      </div>
+    ) : app.status === 'Rejected' ? (
+      <div className="p-3 bg-rose-950/40 border border-rose-800/40 rounded-xl text-rose-200 space-y-1">
+        <p className="font-bold text-rose-300 flex items-center gap-1.5">
+          <XCircle className="w-4 h-4 text-rose-400 shrink-0" /> Application Rejected
+        </p>
+        <p className="text-[11px] text-rose-200/90">
+          Reason: {app.rejectionReason || 'Does not meet current credit risk requirements.'}
+        </p>
+      </div>
+    ) : (
+      <p className="text-slate-400 italic">
+        Admin team reviewing business revenue and risk metrics.
+      </p>
+    )}
+  </div>
+
+  {/* Action Buttons Container (Stacked full width on mobile, auto width on desktop) */}
+  <div className="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2 md:pt-0">
+    {/* Action buttons (e.g., Pay 20% Qualification Fee) go here */}
+  </div>
 
                   {/* Right Actions */}
                   <div className="flex items-center gap-3 shrink-0">
