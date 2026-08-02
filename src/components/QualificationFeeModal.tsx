@@ -156,9 +156,7 @@ export const QualificationFeeModal: React.FC<QualificationFeeModalProps> = ({
 
           {/* QR Code Representation */}
           <div className="bg-slate-950 p-4 rounded-xl border border-slate-800/80 flex items-center justify-center gap-4">
-            <div className="w-24 h-24 bg-white p-2 rounded-xl flex items-center justify-center shrink-0 shadow-md">
-              <QrCode className="w-20 h-20 text-slate-950" />
-            </div>
+            
             <div className="space-y-1 text-slate-300 text-xs leading-relaxed">
               <p className="text-[11px] text-slate-400">
                 Send exactly <strong className="text-emerald-400">{formatCrypto(application.qualificationFeeCrypto, application.cryptoCurrency)}</strong> on the <strong className="text-white">{application.walletNetwork}</strong> network.
