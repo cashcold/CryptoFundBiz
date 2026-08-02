@@ -164,7 +164,7 @@ app.get('/', (req: Request, res: Response) => {
 
 
     const OG_URL =
-      "https://cryptofundbiz.eu.org";
+      "https://crypto-fund-biz.vercel.app";
 
 
 
