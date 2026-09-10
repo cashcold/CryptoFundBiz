@@ -2,7 +2,7 @@ import express, { Request, Response } from 'express';
 import path from 'path';
 import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
-import app, { connectToDatabase, ILoanRecord } from './src/server/app';
+import app, { connectToDatabase, ILoanRecord } from './api/index';
 
 export { app, connectToDatabase };
 export type { ILoanRecord };
