@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { CryptoRates, LoanApplication, LoanStatus } from '../types';
 
-// Trim any trailing slashes from the env variable
-const rawUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+// Trim any trailing slashes from the env variable. If empty, uses relative path (same origin)
+const rawUrl = import.meta.env.VITE_API_URL || '';
 const API_BASE_URL = rawUrl.replace(/\/+$/, ''); 
 
 const client = axios.create({

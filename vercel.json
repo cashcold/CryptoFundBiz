@@ -2,12 +2,12 @@
   "version": 2,
   "rewrites": [
     {
-      "source": "/assets/(.*)",
-      "destination": "https://cryptofundbiz-86b88620ae24.herokuapp.com/assets/$1"
+      "source": "/api/(.*)",
+      "destination": "/api"
     },
     {
       "source": "/(.*)",
-      "destination": "https://cryptofundbiz-86b88620ae24.herokuapp.com/$1"
+      "destination": "/index.html"
     }
   ]
 }
